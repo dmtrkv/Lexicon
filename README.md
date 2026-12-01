@@ -1,6 +1,6 @@
-# Lexicon
+﻿# Lexicon
 
-Lexicon is a collection of Python learning labs and small projects. The exercises cover Python fundamentals, databases, and web APIs. Most files are independent examples or exercises; run them individually from the repository root.
+Lexicon is a collection of Python learning labs and small projects. The exercises cover Python fundamentals, databases, data analysis, machine learning, and web APIs. Most files are independent examples or exercises; run them individually from the repository root.
 
 ## Repository structure
 
@@ -9,12 +9,22 @@ Lexicon is a collection of Python learning labs and small projects. The exercise
 - `Labs/NoSQL/` — MongoDB connection, query, and webshop seed exercises.
 - `Labs/API/` — HTTP client exercises, API integrations, and a FastAPI movie API.
 - `Labs/Data/` — Jupyter notebooks, CSV datasets, and image assets for data analysis labs.
+- `Labs/ML/` — machine-learning exercises using apartment-price and customer-churn data, with pandas and scikit-learn.
 - `Checkpoints/` — checkpoint-style Python practice.
 - `Projects/Bookable/` — an interactive in-memory booking system demo.
+- `Projects/Flights/` — a flight-delay data analysis project with a notebook, flight and airport datasets, and a report.
 
 ## Data labs
 
 The `Labs/Data/` folder contains Jupyter notebooks (`lab1.ipynb`–`lab8.ipynb`) and the datasets and image files they use. The CSV files include bike rental, library member and loan, webshop order, customer, and accommodation listing data; both original and cleaned versions are provided for some datasets.
+
+## Machine-learning labs
+
+The `Labs/ML/` exercises introduce learning excercises with pandas and scikit-learn. Run the scripts from the repository root with `python Labs/ML/lab1.py` or `python Labs/ML/lab2.py`. They require pandas, scikit-learn, and (for the first lab) matplotlib.
+
+## Flights project
+
+`Projects/Flights/` explores flight delays using `flights.csv` and airport metadata from `airports.csv`. Its notebook and report examine delay patterns by airport, time, and weekday, and consider the relationship between flight distance and delay. The folder also includes cleaned and merged datasets and supporting charts.
 
 ## Requirements
 
@@ -23,6 +33,7 @@ Use Python 3.10 or later for the API examples (they use modern type hints). The 
 - HTTP labs: `requests`
 - GitHub token and FastAPI labs: `python-dotenv`
 - FastAPI server: `fastapi` and `uvicorn`
+- Machine-learning labs: `pandas`, `scikit-learn`, and `matplotlib` (for `Labs/ML/lab1.py`)
 - MongoDB labs: `pymongo` and a MongoDB server at `mongodb://localhost:27017/`
 - SQL labs use SQLite and SQL scripts; a database browser or the `sqlite3` command-line tool may be useful.
 
