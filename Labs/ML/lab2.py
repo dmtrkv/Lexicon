@@ -1,7 +1,8 @@
 from pathlib import Path
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv").copy()
 churn = pd.read_csv(DATA / "churn.csv").copy()
@@ -71,3 +72,33 @@ print(f"{prediction[0]:.2f}")
 
 # Exercise 6
 print(churn['churned'].value_counts())
+
+# Exercise 7
+y = churn['churned']
+X = churn.drop(columns=['customer_id', 'churned'])
+print(X.columns)
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+print("Train rows:", len(X_train))
+print("Test rows:", len(X_test))
+model = LogisticRegression(max_iter=1000) # Classification!
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
+
+# Exercise 8
+probabilities = model.predict_proba(X_test.iloc[:5])
+predictions = model.predict(X_test.iloc[:5])
+for i in range(5):
+    print(
+        f"Customer {i+1}: {probabilities[i]}, {predictions[i]}" # i: [stay, leave], prediction
+    )
+
+# Exercise 9
+model = DecisionTreeClassifier(max_depth=3, random_state=42)
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
