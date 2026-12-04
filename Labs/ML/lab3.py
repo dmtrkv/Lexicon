@@ -17,7 +17,7 @@ apartments = pd.read_csv(DATA / "apartments.csv")
 # 4 5 6 7 8 9].
 print(digits.data.shape)
 print(digits.target[:10])
-plt.imshow(digits.images[0], cmap="Greys") # 0
+# plt.imshow(digits.images[0], cmap="Greys") # 0
 # plt.show()
 # (1797, 64)
 # [0 1 2 3 4 5 6 7 8 9]
@@ -97,3 +97,32 @@ for size in [(5,), (20,), (100,), (100, 50)]:
 # Hidden layers (100,): accuracy = 0.981
 # Hidden layers (100, 50): accuracy = 0.981
 # A bigger network is not always better: from layer (20,) there is the same accuracy
+
+# Exercise 6
+# Expected: The loss drops fast at the start, then flattens out. Training stops when the loss doesn't
+# improve any more. About 350 epochs.
+plt.figure(figsize=(10, 5))
+plt.plot(model.loss_curve_)
+plt.xlabel("epoch")
+plt.ylabel("loss")
+plt.title("Neural network learning curve")
+# plt.show()
+print("The loss falls quickly and then flattens")
+print("Training iterations:", model.n_iter_) # 353
+
+# Exercise 7
+# Expected: The first wrong one is a 6 that the network guesses is an 8
+wrong_guesses = (y_pred != y_test).nonzero()[0]
+if len(wrong_guesses) > 0:
+    i = wrong_guesses[0]
+    print("Real digit:", y_test[i])
+    print("Predicted digit:", y_pred[i])
+    # Real digit: 6
+    # Predicted digit: 8
+    plt.imshow(X_test[i].reshape(8, 8), cmap="Greys")
+    plt.title(f"Real: {y_test[i]} / Guess: {y_pred[i]}")
+    plt.axis("off")
+    plt.show()
+else:
+    print("No mistakes")
+# Would you have guessed right? Maybe :D
