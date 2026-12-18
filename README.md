@@ -13,6 +13,7 @@ Lexicon is a collection of Python learning labs and small projects. The exercise
 - `Checkpoints/` — checkpoint-style Python practice.
 - `Projects/Bookable/` — an interactive in-memory booking system demo.
 - `Projects/Flights/` — a flight-delay data analysis project with a notebook, flight and airport datasets, and a report.
+- `Projects/ML/` — a taxi-fare prediction project with a notebook and taxi-trip dataset.
 
 ## Data labs
 
@@ -25,6 +26,10 @@ The `Labs/ML/` exercises introduce learning excercises with pandas and scikit-le
 ## Flights project
 
 `Projects/Flights/` explores flight delays using `flights.csv` and airport metadata from `airports.csv`. Its notebook and report examine delay patterns by airport, time, and weekday, and consider the relationship between flight distance and delay. The folder also includes cleaned and merged datasets and supporting charts.
+
+## Machine-learning project
+
+`Projects/ML/` contains `predict.ipynb` and its `taxi_trips.csv` dataset. The notebook explores New York taxi fares, cleans and charts the data, then prepares features and compares linear regression, a decision tree, and K-nearest neighbors regressors. Run the notebook from `Projects/ML/` so its relative dataset path resolves. The notebook uses pandas, matplotlib, and scikit-learn.
 
 ## Requirements
 
