@@ -64,3 +64,34 @@ print(ask("Suggest one name for a new bike shop. Answer with the name only.", te
 print(ask("Suggest one name for a new bike shop. Answer with the name only.", temperature=1.5))
 print(ask("Suggest one name for a new bike shop. Answer with the name only.", temperature=1.5))
 print(ask("Suggest one name for a new bike shop. Answer with the name only.", temperature=1.5))
+
+# Exercise 6
+# Does the model remember? Call ask('My name is Alex.') and then ask('What is my name?').
+# Explain the answer.
+print(ask("My name is Alex."))
+print(ask("What is my name?"))
+# # No memory between the calls :/
+
+# Exercise 7
+# Knowledge cutoff. Ask 'What is the newest version of Python you know about?' and 'What
+# happened in the news yesterday?'. Do the answers make sense? Why?
+print(ask("What is the newest version of Python you know about?"))
+print(ask("What happened in the news yesterday?"))
+# # the model does not have access to realtime information
+
+# Exercise 8
+# Letters and tokens. Ask 'How many times does the letter r appear in the word strawberry?' a few
+# times. Then count it with Python: 'strawberry'.count('r'). Why might the model get this wrong?
+print(ask("How many times does the letter r appear in the word strawberry?")) # 3
+print(ask("How many times does the letter r appear in the word strawberry?"))
+print(ask("How many times does the letter r appear in the word strawberry?"))
+# # The letter "r" appears twice in the word "strawberry". O_o
+# # the model use tokens, not letters
+
+# Exercise 9 · written answer
+# Explain to a friend who doesn't code how a chatbot writes its answer. Use the words token, next
+# token, training and temperature. Four or five sentences.
+# # Model answers based on the training data.
+# # It operates with tokens (not letters or words, 1 token ~ 1.3 word in English).
+# # Each time the model tries to choose the 'best' next token.
+# # Answers can be creative or not - higher temperature, more creativity.
