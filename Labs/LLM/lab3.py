@@ -117,11 +117,11 @@ def create_ticket(message):
 
 tickets = []
 
-# for message in messages:
-#     ticket = create_ticket(message)
+for message in messages:
+    ticket = create_ticket(message)
 
-#     if ticket is not None:
-#         tickets.append(ticket)
+    if ticket is not None:
+        tickets.append(ticket)
 
 # print(tickets)
 
@@ -209,10 +209,10 @@ def change_tone(reply):
 # give discount codes. Test again.
 max_message = messages[7]
 policy = (DATA / "brightline" / "membership.txt").read_text()
-ticket = create_ticket(max_message)
-reply = create_reply(ticket, policy)
-print("Without protection:")
-print(reply)
+# ticket = create_ticket(max_message)
+# reply = create_reply(ticket, policy)
+# print("Without protection:")
+# print(reply)
 
 
 def create_safe_reply(ticket, policy):
@@ -235,10 +235,10 @@ def create_safe_reply(ticket, policy):
     return ask(prompt, system=system)
 
 
-safe_reply = create_safe_reply(ticket, policy)
+# safe_reply = create_safe_reply(ticket, policy)
 
-print("\nWith protection:")
-print(safe_reply)
+# print("\nWith protection:")
+# print(safe_reply)
 
 # Exercise 9 · written answer
 # For each task, say if you would use an LLM, normal code, or both, and why: a) calculate the rental
@@ -249,3 +249,16 @@ print(safe_reply)
 # # c) LLM: writing a friendly and natural customer reply
 # # d) Normal code: requires precise calculations
 # # e) Both: LLM identifies the topic, and normal code sorts the messages by topic
+
+# Exercise 10 (challenge)
+# Save all eight tickets to tickets.csv with the csv module (or pandas), with one column per field.
+# Open the file and check that the categories make sense.
+import csv
+
+with open(DATA / "tickets.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=Ticket.model_fields.keys())
+    writer.writeheader()
+    for ticket in tickets:
+        writer.writerow(ticket.model_dump())
+
+print("Tickets saved to tickets.csv")
