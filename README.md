@@ -10,6 +10,7 @@ Lexicon is a collection of Python learning labs and small projects. The exercise
 - `Labs/API/` — HTTP client exercises, API integrations, and a FastAPI movie API.
 - `Labs/Data/` — Jupyter notebooks, CSV datasets, and image assets for data analysis labs.
 - `Labs/ML/` — machine-learning exercises using apartment-price and customer-churn data, with pandas and scikit-learn.
+- `Labs/LLM/` — Ollama exercises on language models, prompt design, structured customer-support tickets, and reply generation using Brightline Bikes sample data.
 - `Checkpoints/` — checkpoint-style Python practice.
 - `Projects/Bookable/` — an interactive in-memory booking system demo.
 - `Projects/Flights/` — a flight-delay data analysis project with a notebook, flight and airport datasets, and a report.
@@ -39,6 +40,7 @@ Use Python 3.10 or later for the API examples (they use modern type hints). The 
 - GitHub token and FastAPI labs: `python-dotenv`
 - FastAPI server: `fastapi` and `uvicorn`
 - Machine-learning labs: `pandas`, `scikit-learn`, and `matplotlib` (for `Labs/ML/lab1.py`)
+- LLM labs: the Ollama Python package, a running local Ollama service, and the `llama3.2` model; `pydantic` is also used in `lab3.py`.
 - MongoDB labs: `pymongo` and a MongoDB server at `mongodb://localhost:27017/`
 - SQL labs use SQLite and SQL scripts; a database browser or the `sqlite3` command-line tool may be useful.
 
