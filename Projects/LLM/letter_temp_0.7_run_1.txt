@@ -1,0 +1,14 @@
+Here is a cover letter based on the provided CV and job advertisement:
+
+Dear Hiring Manager,
+
+I am excited to apply for the Junior Python Developer position at Greenleaf Logistics. With my background in logistics and IT, I am confident that I can contribute to the success of your team.
+
+As a recent graduate of the IT and AI development programme, I have gained a solid foundation in Python, SQL, and Git. My experience in logistics has taught me the importance of planning and problem-solving under time pressure, skills that I believe will serve me well in this role. Additionally, my experience with Flask and REST APIs (requests) will enable me to build efficient tools for your planning system.
+
+I am particularly drawn to this role because of the opportunity to work with a small tech team and contribute to the development of tools that plan routes and track deliveries. I am excited about the prospect of working with a hybrid team and balancing my work life.
+
+Thank you for considering my application. I look forward to discussing my qualifications further.
+
+Sincerely,
+Sam Rivera
